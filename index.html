@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>No Limits</title>
 <meta property="og:title" content="No Limits">
-<meta property="og:description" content="Tap to connect. / اضغط للاتصال. / Touche pour vous connecter.">
+<meta property="og:description" content="اضغط للاتصال. / Touche pour vous connecter. / Tap to connect.">
 <style>
   :root { --ink: #12243f; --soft: #4a5b75; --teal: #17655f; --coral: #cf2b1b; }
   * { box-sizing: border-box; }
@@ -19,7 +19,10 @@
   a.main { background: var(--teal); color: #fff; }
   ol { margin: 18px 0 0; padding-inline-start: 22px; color: var(--soft); }
   li { margin-bottom: 6px; }
-  a:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+  nav { display: flex; gap: 8px; margin-top: 18px; }
+  nav button { font: inherit; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 22px; background: #ffffff80; color: var(--ink); }
+  nav button[aria-pressed="true"] { background: #fff; font-weight: 700; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -31,6 +34,7 @@
   <a class="go" id="get" href="NoLimits.apk" download></a>
   <ol><li id="s1"></li><li id="s2"></li><li id="s3"></li></ol>
 </main>
+<nav dir="ltr"><button lang="ar">العربية</button><button lang="fr">Français</button><button lang="en">English</button></nav>
 <script>
   // The invitation stands after the #, so it stays on this phone and is never sent to the server.
   const say = {
@@ -38,9 +42,11 @@
     ar: { title: "صديق يدعوك إلى No Limits", text: "دردشة خاصة، وكل واحد يهتم بالآخر.", open: "فتح No Limits", get: "ليس عندي بعد: تحميل", s1: "حمّل التطبيق وثبّته. قد يطلب هاتفك السماح بالتطبيقات من المتصفح.", s2: "افتح No Limits واكتب اسمك.", s3: "يتصل بصديقك. إن لم يتصل، اضغط على رابط الدعوة مرة أخرى.", none: "No Limits", noneText: "تطبيق أندرويد: دردشة خاصة وطلب المساعدة والاهتمام ببعضنا." },
     fr: { title: "Un ami t’invite sur No Limits", text: "Discutez en privé et veillez l’un sur l’autre.", open: "Ouvrir No Limits", get: "Je ne l’ai pas encore : télécharger", s1: "Télécharge l’application et installe-la. Ton téléphone peut demander d’autoriser les applications du navigateur.", s2: "Ouvre No Limits et écris ton nom.", s3: "Il se connecte à ton ami. Sinon, touche encore le lien de l’invitation.", none: "No Limits", noneText: "Une application Android : discuter en privé, demander de l’aide et veiller les uns sur les autres." }
   };
-  const lang = ["ar", "fr"].find(l => (navigator.language || "").toLowerCase().startsWith(l)) || "en", w = say[lang], $ = id => document.getElementById(id);
-  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  let lang = "ar"; const $ = id => document.getElementById(id);
+  for (const b of document.querySelectorAll("nav button")) b.onclick = () => { lang = b.lang; show(); };
   function show() {
+    const w = say[lang]; document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    for (const b of document.querySelectorAll("nav button")) b.setAttribute("aria-pressed", b.lang === lang);
     const code = (location.hash.match(/^#(nl-[A-Za-z0-9_-]{64,400})$/) || [])[1];
     $("title").textContent = code ? w.title : w.none; $("text").textContent = code ? w.text : w.noneText;
     for (const k of ["open", "get", "s1", "s2", "s3"]) $(k).textContent = w[k];
