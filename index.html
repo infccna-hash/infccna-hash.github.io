@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>No Limits</title>
+<meta property="og:title" content="No Limits">
+<meta property="og:description" content="Tap to connect. / اضغط للاتصال. / Touche pour vous connecter.">
+<style>
+  :root { --ink: #12243f; --soft: #4a5b75; --teal: #17655f; --coral: #cf2b1b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 56px 16px 32px; font: 17px/1.5 system-ui, sans-serif; color: var(--ink); background: linear-gradient(#6bbcf4, #b9e0f7 45%, #f4e8d3 70%, #8ec7a0); }
+  .sun { width: 104px; height: 104px; border-radius: 50%; background: linear-gradient(#eb5230, #cf2b1b); box-shadow: 0 0 0 16px #ffffff55, 0 0 0 40px #ffffff30; margin-bottom: 64px; }
+  main { width: 100%; max-width: 420px; background: #fff; border-radius: 26px; padding: 26px 22px; }
+  h1 { margin: 0 0 8px; font-size: 25px; line-height: 1.25; }
+  p { margin: 0 0 18px; color: var(--soft); }
+  a.go { display: block; text-align: center; padding: 15px 18px; border-radius: 28px; font-weight: 700; text-decoration: none; margin-top: 12px; color: var(--ink); background: #e3ebf5; }
+  a.main { background: var(--teal); color: #fff; }
+  ol { margin: 18px 0 0; padding-inline-start: 22px; color: var(--soft); }
+  li { margin-bottom: 6px; }
+  a:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="sun" aria-hidden="true"></div>
+<main>
+  <h1 id="title"></h1>
+  <p id="text"></p>
+  <a class="go main" id="open" href="#"></a>
+  <a class="go" id="get" href="NoLimits.apk" download></a>
+  <ol><li id="s1"></li><li id="s2"></li><li id="s3"></li></ol>
+</main>
+<script>
+  // The invitation stands after the #, so it stays on this phone and is never sent to the server.
+  const say = {
+    en: { title: "A friend invites you to No Limits", text: "Chat privately, and look after each other.", open: "Open No Limits", get: "I don’t have it yet: download", s1: "Download the app and install it. Your phone may ask to allow apps from your browser.", s2: "Open No Limits and write your name.", s3: "It connects to your friend. If not, tap the invitation link again.", none: "No Limits", noneText: "An Android app: chat privately, ask for help, and look after each other." },
+    ar: { title: "صديق يدعوك إلى No Limits", text: "دردشة خاصة، وكل واحد يهتم بالآخر.", open: "فتح No Limits", get: "ليس عندي بعد: تحميل", s1: "حمّل التطبيق وثبّته. قد يطلب هاتفك السماح بالتطبيقات من المتصفح.", s2: "افتح No Limits واكتب اسمك.", s3: "يتصل بصديقك. إن لم يتصل، اضغط على رابط الدعوة مرة أخرى.", none: "No Limits", noneText: "تطبيق أندرويد: دردشة خاصة وطلب المساعدة والاهتمام ببعضنا." },
+    fr: { title: "Un ami t’invite sur No Limits", text: "Discutez en privé et veillez l’un sur l’autre.", open: "Ouvrir No Limits", get: "Je ne l’ai pas encore : télécharger", s1: "Télécharge l’application et installe-la. Ton téléphone peut demander d’autoriser les applications du navigateur.", s2: "Ouvre No Limits et écris ton nom.", s3: "Il se connecte à ton ami. Sinon, touche encore le lien de l’invitation.", none: "No Limits", noneText: "Une application Android : discuter en privé, demander de l’aide et veiller les uns sur les autres." }
+  };
+  const lang = ["ar", "fr"].find(l => (navigator.language || "").toLowerCase().startsWith(l)) || "en", w = say[lang], $ = id => document.getElementById(id);
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  function show() {
+    const code = (location.hash.match(/^#(nl-[A-Za-z0-9_-]{64,400})$/) || [])[1];
+    $("title").textContent = code ? w.title : w.none; $("text").textContent = code ? w.text : w.noneText;
+    for (const k of ["open", "get", "s1", "s2", "s3"]) $(k).textContent = w[k];
+    $("open").hidden = !code; $("open").style.display = code ? "" : "none"; $("s3").style.display = code ? "" : "none";
+    if (code) $("open").href = "intent://join/" + code + "#Intent;scheme=nolimits;package=app.nolimits.storage;S.browser_fallback_url=" + encodeURIComponent(location.origin + "/NoLimits.apk") + ";end";
+    // After the download the app finds the invitation on the clipboard, so the link need not be tapped twice.
+    $("get").onclick = () => { if (code && navigator.clipboard) navigator.clipboard.writeText(location.origin + "/i#" + code).catch(() => {}); };
+  }
+  addEventListener("hashchange", show); show();
+</script>
+</body>
+</html>
