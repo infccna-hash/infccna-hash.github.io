@@ -1,9 +1,9 @@
 {
- "code": 26,
- "name": "6.9",
- "url": "https://infccna-hash.github.io/NoLimits.apk?v=26",
- "sha": "0384e2bbf7e3c7d9ab67c5cc916a795c7ec3c312a480aa972beaaffeec0704a4",
- "ar": "احذف رسالة: اضغط عليها مطولًا، واختر لديك أو لدى الاثنين.",
- "fr": "Supprimer un message : appuie longtemps dessus, pour toi ou pour les deux.",
- "en": "Delete a message: hold it, then choose for you or for both."
+ "code": 27,
+ "name": "7.0",
+ "url": "https://infccna-hash.github.io/NoLimits.apk?v=27",
+ "sha": "5d14ee9375953baec10480626716dafb86527af5120abeca89ae22cff9a3bbd2",
+ "ar": "الطلبات تصل فورًا، ويمكنك أن تطلب بصوتك، وترى من وصله طلبك. زر لإيقاف مشاركة مكانك.",
+ "fr": "Les demandes arrivent tout de suite, tu peux demander avec ta voix et voir qui l’a reçue. Un bouton pour ne plus partager ta position.",
+ "en": "Requests arrive at once, you can ask with your voice and see whom it reached. A button to stop sharing your place."
 }
