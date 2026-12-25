@@ -1,9 +1,9 @@
 {
- "code": 38,
- "name": "7.6.2",
- "url": "https://infccna-hash.github.io/NoLimits.apk?v=38",
- "sha": "7f3be2b54af4405e1f10d7d1d465b5bcb4a5d12c6b6a7d174c4338bdc0488b87",
- "ar": "مكانك يبقى على الخريطة، وزر «ارجع إلى مكاني» يعيدك إليه.",
- "fr": "Ta position reste sur la carte, et « Revenir à ma position » t’y ramène.",
- "en": "Your place stays on the map, and \"Back to my place\" takes you there."
+ "code": 39,
+ "name": "7.6.3",
+ "url": "https://infccna-hash.github.io/NoLimits.apk?v=39",
+ "sha": "7b2d89f6b6592e719128ecdc1188e19718b05d620c5f101870cb49f22a05f858",
+ "ar": "من يطلب رؤية مكانك ترى مكانه أيضاً. وإذا أوقفها أحدكما تنتهي عند الاثنين.",
+ "fr": "Qui demande à voir ta position te montre aussi la sienne. Si l’un arrête, cela s’arrête pour les deux.",
+ "en": "Whoever asks to see your place shows you theirs too. When one of you stops, it ends for both."
 }
