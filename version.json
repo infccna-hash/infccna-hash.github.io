@@ -1,9 +1,9 @@
 {
- "code": 31,
- "name": "7.4",
- "url": "https://infccna-hash.github.io/NoLimits.apk?v=31",
- "sha": "8f3bafa83dffe736ce62ba4370248a8fd6159dbd4e69729740e838f3df727212",
- "ar": "أمان أقوى: لا أحد يستطيع أن ينادي باسم صديقك. يسألك التطبيق قبل إضافة صديق من رابط، ونسخة احتياطية بكلمة سر.",
- "fr": "Plus sûr : personne ne peut appeler au nom d’un ami. L’application demande avant d’ajouter un ami par un lien, et une sauvegarde avec mot de passe.",
- "en": "Safer: nobody can call in a friend’s name. The app asks before a link adds a friend, and you can keep a backup with a password."
+ "code": 32,
+ "name": "7.4.1",
+ "url": "https://infccna-hash.github.io/NoLimits.apk?v=32",
+ "sha": "6b7b60bda18be217ccaabc2bda24c5c1ff9de40d9566ca0deb055b53a20db2b1",
+ "ar": "الزر الأحمر يقول الآن: لا تضغط هذا الزر.",
+ "fr": "Le bouton rouge dit maintenant : N’y touche pas !",
+ "en": "The red button now says: don’t press this button."
 }
