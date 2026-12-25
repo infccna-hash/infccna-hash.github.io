@@ -1,9 +1,9 @@
 {
- "code": 35,
- "name": "7.5.2",
- "url": "https://infccna-hash.github.io/NoLimits.apk?v=35",
- "sha": "3954323c85921b3238f4ce10166792e6e0e4d9815810019474008f5baddc9137",
- "ar": "حالة طارئة أصبحت أيقونة صغيرة حمراء بجانب الجرس، ونص الزر الأحمر أصغر.",
- "fr": "L’urgence est maintenant une petite icône rouge à côté de la cloche, et le texte du bouton rouge est plus petit.",
- "en": "Emergency is now a small red icon beside the bell, and the text on the red button is smaller."
+ "code": 36,
+ "name": "7.6",
+ "url": "https://infccna-hash.github.io/NoLimits.apk?v=36",
+ "sha": "a5a4b34cd59dcf1bbe52451740065127dc27bafc78a4fd88b23c3a847dfc5a3d",
+ "ar": "شركات توصيل يستطيع أي شخص في المدينة أن يجدها ويطلب منها. صاحب الشركة يقرر من يستطيع الطلب، ويرفض من لا يريده.",
+ "fr": "Des sociétés de livraison que toute la ville peut trouver. Le patron choisit qui peut commander et refuse qui il veut.",
+ "en": "Delivery companies that anybody in the city can find and order from. The boss decides who can order and can turn people away."
 }
