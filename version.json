@@ -1,9 +1,9 @@
 {
- "code": 34,
- "name": "7.5.1",
- "url": "https://infccna-hash.github.io/NoLimits.apk?v=34",
- "sha": "09348adc7e40c0ee2221ac9799b17c71454bfbf7030c379033cfe74e364f4729",
- "ar": "حالة الطوارئ لها زرها في الصفحة الأولى. وفي الدردشة زران واضحان: شارك مكاني، واطلب مكان صديقك.",
- "fr": "L’urgence a son propre bouton sur la première page. Dans la discussion, deux boutons clairs : partager ma position, demander celle d’un ami.",
- "en": "Emergency has its own button on the first page. In the chat, two clear buttons: share my place, and ask for a friend’s place."
+ "code": 35,
+ "name": "7.5.2",
+ "url": "https://infccna-hash.github.io/NoLimits.apk?v=35",
+ "sha": "3954323c85921b3238f4ce10166792e6e0e4d9815810019474008f5baddc9137",
+ "ar": "حالة طارئة أصبحت أيقونة صغيرة حمراء بجانب الجرس، ونص الزر الأحمر أصغر.",
+ "fr": "L’urgence est maintenant une petite icône rouge à côté de la cloche, et le texte du bouton rouge est plus petit.",
+ "en": "Emergency is now a small red icon beside the bell, and the text on the red button is smaller."
 }
