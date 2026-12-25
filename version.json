@@ -1,9 +1,9 @@
 {
- "code": 37,
- "name": "7.6.1",
- "url": "https://infccna-hash.github.io/NoLimits.apk?v=37",
- "sha": "15054137900cf4b466cd8e0754ef89ee86ff776bd80aa3fa531e4d816ea4c6bf",
- "ar": "عندما تشارك مكانك ترى الآن الخريطة فوق الزر الأحمر، ومعها من يشارك مكانه معك.",
- "fr": "Quand tu partages ta position, tu vois maintenant la carte, avec ceux qui partagent la leur avec toi.",
- "en": "When you share your place you now see the map, with everyone who shares theirs with you."
+ "code": 38,
+ "name": "7.6.2",
+ "url": "https://infccna-hash.github.io/NoLimits.apk?v=38",
+ "sha": "7f3be2b54af4405e1f10d7d1d465b5bcb4a5d12c6b6a7d174c4338bdc0488b87",
+ "ar": "مكانك يبقى على الخريطة، وزر «ارجع إلى مكاني» يعيدك إليه.",
+ "fr": "Ta position reste sur la carte, et « Revenir à ma position » t’y ramène.",
+ "en": "Your place stays on the map, and \"Back to my place\" takes you there."
 }
