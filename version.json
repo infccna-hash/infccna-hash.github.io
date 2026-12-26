@@ -1,9 +1,9 @@
 {
- "code": 39,
- "name": "7.6.3",
- "url": "https://infccna-hash.github.io/NoLimits.apk?v=39",
- "sha": "7b2d89f6b6592e719128ecdc1188e19718b05d620c5f101870cb49f22a05f858",
- "ar": "من يطلب رؤية مكانك ترى مكانه أيضاً. وإذا أوقفها أحدكما تنتهي عند الاثنين.",
- "fr": "Qui demande à voir ta position te montre aussi la sienne. Si l’un arrête, cela s’arrête pour les deux.",
- "en": "Whoever asks to see your place shows you theirs too. When one of you stops, it ends for both."
+ "code": 40,
+ "name": "7.6.4",
+ "url": "https://infccna-hash.github.io/NoLimits.apk?v=40",
+ "sha": "816b6075b86da9b61a3f9a8541493a6ca816c9f183ab42c41e2174de98eb7204",
+ "ar": "تحديث أمني مهم: لا أحد يستطيع أن يأخذ مكان صديق موجود عندك. حدّث التطبيق الآن.",
+ "fr": "Mise à jour de sécurité importante : personne ne peut prendre la place d’un ami que tu as déjà. Mets l’application à jour maintenant.",
+ "en": "Important security update: nobody can take the place of a friend you already have. Please update now."
 }
