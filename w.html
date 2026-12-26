@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>أنا في الطريق · No Limits</title>
+<meta property="og:title" content="شارك طريقك حتى تصل">
+<meta property="og:description" content="اضغط لأراك وأنت قادم. دون تطبيق. / Touche pour partager ton trajet. / Tap to share your way.">
+<link rel="stylesheet" href="way/leaflet.css">
+<style>
+  :root { --ink: #12243f; --soft: #4a5b75; --teal: #17655f; --red: #cf2b1b; --orange: #d9650b; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  #map { direction: ltr; } .leaflet-tooltip { left: 0; top: 0; }
+  body { display: flex; flex-direction: column; font: 17px/1.45 system-ui, sans-serif; color: var(--ink); background: #e8edf1; }
+  #map { flex: 1; min-height: 180px; z-index: 0; }
+  main { position: relative; z-index: 1; margin-top: -26px; background: #fff; border-radius: 26px 26px 0 0; padding: 20px 20px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px #12243f22; }
+  main > * { max-width: 520px; margin-inline: auto; }
+  h1 { margin-block: 0 6px; font-size: 23px; line-height: 1.25; }
+  p { margin-block: 0 14px; color: var(--soft); }
+  #state { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  #state::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; background: #b3bfcc; }
+  #state.on::before { background: #17845a; } #state.bad::before { background: var(--red); }
+  button { font: inherit; }
+  .go { display: block; width: 100%; min-height: 56px; padding: 12px 18px; border: 0; border-radius: 28px; font-weight: 700; color: var(--ink); background: #e3ebf5; margin-top: 10px; }
+  .main { background: var(--teal); color: #fff; } .stop { background: var(--red); color: #fff; }
+  nav { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+  nav button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 22px; background: none; color: var(--soft); }
+  nav button[aria-pressed="true"] { background: #e3ebf5; color: var(--ink); font-weight: 700; }
+  button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .pin { border-radius: 50%; border: 4px solid #fff; box-shadow: 0 2px 8px #12243f66; background: var(--teal); }
+  .me { background: #0b66ad; }
+</style>
+</head>
+<body>
+<div id="map" aria-hidden="true"></div>
+<main>
+  <h1 id="title"></h1>
+  <div id="state" role="status" hidden></div>
+  <p id="text"></p>
+  <button class="go main" id="start" hidden></button>
+  <button class="go main" id="here" hidden></button>
+  <button class="go" id="stop" hidden></button>
+  <nav dir="ltr"><button lang="ar">العربية</button><button lang="fr">Français</button><button lang="en">English</button></nav>
+</main>
+<script src="way/leaflet.js"></script>
+<script type="module">
+  // What stands after the # is only for this browser: the page's server never gets it. The place goes straight to one phone, locked.
+  const words = {
+    en: { ask: n => n ? `${n} wants to see you coming` : "Show that you are coming", askText: "Tap the button and allow your location. Only that phone sees you, only until you arrive. You need no app.", start: "Share my way", locating: "Looking for your place…", on: n => n ? `${n} sees you coming` : "Your place is being shared", onText: "Keep this page open and the screen on. It ends by itself when you arrive.", waiting: "Connecting…", lost: "No connection. Trying again…", here: "I have arrived", stop: "Stop sharing", stopped: "You stopped sharing", stoppedText: "Nobody sees you now. You can go on at any time.", again: "Share again", came: "You have arrived", cameText: "The link is over. Your place is not shared any more.", over: "This link is over", overText: "Your place is not shared.", taken: "This link is already used", takenText: "It works only in the browser that opened it first. Ask for a new link.", denied: "Your location is blocked", deniedText: "Allow location for this page in your browser’s settings, and turn on GPS. Then try again. If this page opened inside another app, open it in Chrome.", retry: "Try again", bad: "This link is not complete", badText: "Copy the whole link, or ask for a new one.", far: (d, m) => `${d}${m ? `, about ${m} min` : ""}`, goal: "They are here", old: "This browser is too old", oldText: "Update it, or open the link in Chrome.", km: "km", m: "m" },
+    ar: { ask: n => n ? `\u2068${n}\u2069 يريد أن يراك وأنت قادم` : "أظهر أنك قادم", askText: "اضغط الزر واسمح بالموقع. يراك ذلك الهاتف فقط، وحتى تصل فقط. لا تحتاج إلى تطبيق.", start: "شارك طريقي", locating: "نبحث عن مكانك…", on: n => n ? `\u2068${n}\u2069 يراك وأنت قادم` : "مكانك مُشارَك الآن", onText: "أبقِ هذه الصفحة مفتوحة والشاشة مضاءة. تنتهي المشاركة وحدها عند وصولك.", waiting: "جارٍ الاتصال…", lost: "لا يوجد اتصال. نحاول من جديد…", here: "وصلت", stop: "أوقف المشاركة", stopped: "أوقفت المشاركة", stoppedText: "لا أحد يراك الآن. يمكنك المتابعة في أي وقت.", again: "شارك من جديد", came: "لقد وصلت", cameText: "انتهى الرابط. مكانك لم يعد مُشارَكًا.", over: "انتهى هذا الرابط", overText: "مكانك غير مُشارَك.", taken: "هذا الرابط مستعمل", takenText: "يعمل فقط في المتصفح الذي فتحه أولًا. اطلب رابطًا جديدًا.", denied: "الموقع غير مسموح", deniedText: "اسمح بالموقع لهذه الصفحة من إعدادات المتصفح وشغّل GPS، ثم حاول من جديد. إذا فُتحت الصفحة داخل تطبيق آخر، افتحها في Chrome.", retry: "حاول من جديد", bad: "الرابط غير كامل", badText: "انسخ الرابط كاملًا، أو اطلب رابطًا جديدًا.", far: (d, m) => `${d}${m ? `، حوالي ${m} د` : ""}`, goal: "المكان المطلوب", old: "هذا المتصفح قديم جدًا", oldText: "حدّثه، أو افتح الرابط في Chrome.", km: "كم", m: "م" },
+    fr: { ask: n => n ? `${n} veut te voir arriver` : "Montre que tu arrives", askText: "Touche le bouton et autorise la position. Seul ce téléphone te voit, et seulement jusqu’à ton arrivée. Aucune application.", start: "Partager mon trajet", locating: "Recherche de ta position…", on: n => n ? `${n} te voit arriver` : "Ta position est partagée", onText: "Garde cette page ouverte et l’écran allumé. Le partage se termine tout seul à l’arrivée.", waiting: "Connexion…", lost: "Pas de connexion. Nouvel essai…", here: "Je suis arrivé", stop: "Arrêter le partage", stopped: "Partage arrêté", stoppedText: "Personne ne te voit. Tu peux reprendre à tout moment.", again: "Partager encore", came: "Tu es arrivé", cameText: "Le lien est terminé. Ta position n’est plus partagée.", over: "Ce lien est terminé", overText: "Ta position n’est pas partagée.", taken: "Ce lien est déjà utilisé", takenText: "Il marche seulement dans le navigateur qui l’a ouvert en premier. Demande un nouveau lien.", denied: "La position est bloquée", deniedText: "Autorise la position pour cette page dans les réglages du navigateur et allume le GPS, puis réessaie. Si la page est ouverte dans une autre application, ouvre-la dans Chrome.", retry: "Réessayer", bad: "Ce lien n’est pas complet", badText: "Copie le lien entier, ou demande un nouveau lien.", far: (d, m) => `${d}${m ? `, environ ${m} min` : ""}`, goal: "C’est ici", old: "Ce navigateur est trop ancien", oldText: "Mets-le à jour, ou ouvre le lien dans Chrome.", km: "km", m: "m" }
+  };
+  const $ = id => document.getElementById(id), wanted = (navigator.languages || [navigator.language]).map(l => l.slice(0, 2)).find(l => words[l]);
+  let lang = wanted || "ar", now = "ask", name = "", linked = false, tried = false, place = null, goal = null, speed = 0;
+  for (const b of document.querySelectorAll("nav button")) b.onclick = () => { lang = b.lang; show(); };
+
+  // ---------- the map ----------
+  const map = L.map("map", { zoomControl: false, attributionControl: true }).setView([28, 3], 5); map.attributionControl.setPrefix("");
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map); map.attributionControl.setPosition("topright");
+  const pin = k => L.divIcon({ className: "pin " + k, iconSize: [26, 26] }); let me = null, to = null, touched = false; map.on("dragstart", () => touched = true);
+  function draw() {
+    if (place) { const p = [place.la, place.lo]; me ? me.setLatLng(p) : me = L.marker(p, { icon: pin("me"), keyboard: false }).addTo(map); }
+    if (goal) { const p = [goal.la, goal.lo]; to ? to.setLatLng(p) : (to = L.marker(p, { icon: pin(""), keyboard: false }).addTo(map).bindTooltip(words[lang].goal, { permanent: true, direction: "top", offset: [0, -12] }), touched = false); }
+    if (!touched && place) goal ? map.fitBounds([[place.la, place.lo], [goal.la, goal.lo]], { paddingTopLeft: [50, 64], paddingBottomRight: [50, 60], maxZoom: 16 }) : map.setView([place.la, place.lo], 16);
+  }
+  if (window.ResizeObserver) new ResizeObserver(() => { map.invalidateSize({ pan: false }); draw(); }).observe($("map"));   // the part below grows and shrinks
+  const metres = (a, b) => map.distance([a.la, a.lo], [b.la, b.lo]);
+
+  // ---------- what is said ----------
+  function show() {
+    const w = words[lang]; document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; for (const b of document.querySelectorAll("nav button")) b.setAttribute("aria-pressed", b.lang === lang);
+    const on = now === "on", title = { ask: w.ask(name), on: linked && place ? w.on(name) : tried && !linked ? w.lost : linked ? w.locating : w.waiting }[now] || w[now]; $("title").textContent = title; $("text").textContent = w[now + "Text"]; if (to) to.setTooltipContent(w.goal);
+    $("state").hidden = !on || !linked || !place; $("state").className = on && linked && place ? "on" : tried && !linked ? "bad" : ""; let far = "";
+    if (place && goal) { const d = metres(place, goal), m = speed > 1 ? Math.max(1, Math.round(d * 1.3 / speed / 60)) : 0; far = w.far(d < 950 ? Math.round(d / 10) * 10 + " " + w.m : (d / 1000).toFixed(1).replace(".", lang === "en" ? "." : ",") + " " + w.km, m); }
+    $("state").textContent = !place ? w.locating : !linked ? (tried ? w.lost : w.waiting) : far || w.on(name);
+    $("start").hidden = !["ask", "stopped", "denied"].includes(now); $("start").textContent = now === "stopped" ? w.again : now === "denied" ? w.retry : w.start; $("here").hidden = !on || !linked; $("here").textContent = w.here; $("stop").hidden = !on; $("stop").textContent = w.stop;
+  }
+  function turn(k) { now = k; if (["came", "over", "taken"].includes(k)) { rest(); if (line) try { line.close(); } catch { } try { if (k !== "taken") localStorage.setItem("over-" + pass, k); localStorage.removeItem("way-" + pass); } catch { } place = goal = null; if (me) me.remove(); if (to) to.remove(); me = to = null; } show(); }
+
+  // ---------- where this phone is ----------
+  let watch = null, lock = null;
+  async function awake() { try { if (now === "on" && document.visibilityState === "visible" && navigator.wakeLock) lock = await navigator.wakeLock.request("screen"); } catch { } }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { awake(); if (now === "on") { look(); poke(); } } });
+  function look() {
+    if (watch !== null) navigator.geolocation.clearWatch(watch);
+    watch = navigator.geolocation.watchPosition(p => { const c = p.coords; if (place && c.accuracy > 200 && c.accuracy > 3 * place.ac && Date.now() - place.at < 20000) return; const first = !place; place = { la: c.latitude, lo: c.longitude, ac: c.accuracy, v: c.speed || 0, at: Math.min(Date.now(), p.timestamp || Date.now()) }; speed = c.speed > 1 ? (speed ? speed * .8 + c.speed * .2 : c.speed) : speed * .95; draw(); show(); if (first) poke(); },
+      e => { if (e.code === 1) { rest(); now = "denied"; show(); } }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 30000 });
+  }
+  function rest() { if (watch !== null) navigator.geolocation.clearWatch(watch); watch = null; if (lock) lock.release().catch(() => { }); lock = null; }
+
+  // ---------- the line to the phone ----------
+  let node, pass, relay, own = false, browser, line = null, wake = () => { }, end = null, bye = 0, here = false; const text = new TextEncoder(), read = new TextDecoder(), sleep = ms => new Promise(r => { const t = setTimeout(r, ms); wake = () => { clearTimeout(t); r(); }; }), poke = () => wake(), hex = b => [...b].map(x => x.toString(16).padStart(2, "0")).join(""), within = (ms, p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("too slow")), ms))]);
+  function parse() { const m = location.hash.match(/^#([A-Za-z0-9_-]{64,400})$/); if (!m) return false; const b = Uint8Array.from(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)); node = b.slice(0, 32); pass = hex(b.slice(32, 48)); relay = read.decode(b.slice(48)); if (/^[a-z0-9-]+$/.test(relay)) relay = `https://${relay}.relay.n0.iroh.link./`; else own = relay !== ""; return true; }
+  /** Asks the phone who it is, and later tells it the place, until the way is over. */
+  async function talk() {
+    let wait = 1500;
+    for (;;) {
+      try {
+        const { default: init, start } = await import("./way/way.js"); if (!end) { await init(); end = await start(node, relay, own, "nolimits-way/1"); }
+        line = await within(20000, end.call()); const [out, back] = await within(8000, line.open()); let got = "";
+        for (;;) {
+          const o = { p: pass, b: browser }; let sent = null; if (bye === 1) o.stop = 1; else if (now === "on" && place) { sent = place; Object.assign(o, { la: +place.la.toFixed(6), lo: +place.lo.toFixed(6), ac: Math.round(place.ac), v: +place.v.toFixed(1), t: Date.now() - place.at }); if (here) o.here = 1; }
+          await within(10000, out.send(text.encode(JSON.stringify(o) + "\n"))); while (!got.includes("\n")) { const b = await within(15000, back.more()); if (!b.length) throw new Error("the line ended"); got += read.decode(b, { stream: true }); }
+          const k = got.indexOf("\n"), r = JSON.parse(got.slice(0, k)); got = got.slice(k + 1); if (r.s !== "ok") { turn(["came", "taken"].includes(r.s) ? r.s : "over"); return; }
+          if (bye === 1) bye = 2; name = r.n || name; if (r.la !== undefined && !goal) { goal = { la: r.la, lo: r.lo }; } linked = tried = true; wait = 1500; draw(); show(); await sleep(now === "on" ? (place && sent !== place ? 1000 : 3000) : 20000);
+        }
+      } catch (e) { console.log("the line: " + e); try { if (line) line.close(); } catch { } line = null; linked = false; tried = true; show(); if (e instanceof WebAssembly.CompileError || typeof WebAssembly !== "object") { now = "old"; show(); return; } await sleep(wait); wait = Math.min(12000, wait * 1.6); }
+    }
+  }
+  $("start").onclick = () => { now = "on"; bye = 0; here = false; show(); if (!navigator.geolocation) { now = "denied"; show(); return; } look(); awake(); poke(); };
+  $("stop").onclick = () => { rest(); now = "stopped"; bye = 1; place = null; if (me) { me.remove(); me = null; } show(); poke(); };
+  $("here").onclick = () => { here = true; poke(); };
+  addEventListener("online", poke); addEventListener("hashchange", () => location.reload());
+
+  if (!parse()) { now = "bad"; show(); }
+  else {
+    let done = ""; try { done = localStorage.getItem("over-" + pass) || ""; browser = localStorage.getItem("way-" + pass); if (!browser && !done) localStorage.setItem("way-" + pass, browser = hex(crypto.getRandomValues(new Uint8Array(16)))); } catch { } browser = browser || hex(crypto.getRandomValues(new Uint8Array(16)));
+    if (done) { now = done; show(); } else { show(); talk(); }
+  }
+</script>
+</body>
+</html>
