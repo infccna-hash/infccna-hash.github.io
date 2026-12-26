@@ -1,9 +1,9 @@
 {
- "code": 40,
- "name": "7.6.4",
- "url": "https://infccna-hash.github.io/NoLimits.apk?v=40",
- "sha": "816b6075b86da9b61a3f9a8541493a6ca816c9f183ab42c41e2174de98eb7204",
- "ar": "تحديث أمني مهم: لا أحد يستطيع أن يأخذ مكان صديق موجود عندك. حدّث التطبيق الآن.",
- "fr": "Mise à jour de sécurité importante : personne ne peut prendre la place d’un ami que tu as déjà. Mets l’application à jour maintenant.",
- "en": "Important security update: nobody can take the place of a friend you already have. Please update now."
+ "code": 42,
+ "name": "7.7",
+ "url": "https://infccna-hash.github.io/NoLimits.apk?v=42",
+ "sha": "ac8fb8a347ab8737966094853f9eb46d6aa24c288a87eff31ab4d6d5a1156453",
+ "ar": "تنبيه عندما ينطلق شخص يشاركك مكانه بعد توقف. ولا يصل عنوانك الدقيق إلى شركة جديدة إلا إذا أرسلته أنت.",
+ "fr": "Une alerte quand quelqu’un qui partage sa position repart après un arrêt. Une nouvelle entreprise ne reçoit ton adresse exacte que si tu l’envoies.",
+ "en": "An alert when somebody who shares their place sets off after a stop. A new company gets your exact address only if you send it."
 }
