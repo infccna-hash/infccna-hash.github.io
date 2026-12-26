@@ -1,9 +1,9 @@
 {
- "code": 42,
- "name": "7.7",
- "url": "https://infccna-hash.github.io/NoLimits.apk?v=42",
- "sha": "ac8fb8a347ab8737966094853f9eb46d6aa24c288a87eff31ab4d6d5a1156453",
- "ar": "تنبيه عندما ينطلق شخص يشاركك مكانه بعد توقف. ولا يصل عنوانك الدقيق إلى شركة جديدة إلا إذا أرسلته أنت.",
- "fr": "Une alerte quand quelqu’un qui partage sa position repart après un arrêt. Une nouvelle entreprise ne reçoit ton adresse exacte que si tu l’envoies.",
- "en": "An alert when somebody who shares their place sets off after a stop. A new company gets your exact address only if you send it."
+ "code": 43,
+ "name": "7.7.1",
+ "url": "https://infccna-hash.github.io/NoLimits.apk?v=43",
+ "sha": "b32f4586581ab871d629c3f9add91576839b454fb7f13b50f8cd57d15cad4088",
+ "ar": "تستطيع الآن إنهاء ملاحظة الخطر التي تركتها، فتختفي عند الجميع.",
+ "fr": "Tu peux maintenant terminer une note de danger que tu as laissée : elle disparaît chez tout le monde.",
+ "en": "You can now end a danger note you left, and it disappears for everybody."
 }
